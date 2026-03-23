@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Course Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h2 th:text="${course.id} == null ? 'Tạo Course mới' : 'Chỉnh sửa Course'" />
+    <form th:action="${course.id} == null ? @{/admin/courses/create} : @{/admin/courses/edit/{id}(id=${course.id})}" th:object="${course}" method="post">
+        <div><label>Tên: <input th:field="*{name}" required /></label></div>
+        <div><label>Tín chỉ: <input th:field="*{credits}" type="number" required /></label></div>
+        <div><label>Giảng viên: <input th:field="*{lecturer}" /></label></div>
+        <div><label>Ảnh URL: <input th:field="*{image}" /></label></div>
+        <button type="submit">Lưu</button>
+    </form>
+    <a th:href="@{/admin/courses}">Trở lại</a>
+</div>
+</body>
+</html>

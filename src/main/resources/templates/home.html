@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div class="navbar">
+    <a th:href="@{/courses}">Home</a>
+    <a th:href="@{/enroll/my}" sec:authorize="isAuthenticated()">My Enrollments</a>
+    <a th:href="@{/admin/courses}" sec:authorize="hasRole('ADMIN')">Admin - Courses</a>
+    <a th:href="@{/logout}" sec:authorize="isAuthenticated()">Logout</a>
+    <a th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
+    
+    <form th:action="@{/courses}" method="get" class="search-form">
+        <input type="text" name="search" placeholder="Tìm kiếm học phần..." th:value="${search}"/>
+        <button type="submit">Tìm</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2 th:text="${search} != null and ${search != ''} ? 'Kết quả tìm kiếm: ' + ${search} : 'Danh sách học phần'"></h2>
+    <div class="course-grid">
+        <div class="course-card" th:each="course : ${coursePage.content}">
+            <img th:src="${course.image}" alt="Không có ảnh" />
+            <h3 th:text="${course.name}"></h3>
+            <p>Credits: <span th:text="${course.credits}"></span></p>
+            <p>Giảng viên: <span th:text="${course.lecturer}"></span></p>
+            <a th:href="@{'/enroll/' + ${course.id}}" sec:authorize="hasRole('STUDENT')">Đăng ký</a>
+        </div>
+    </div>
+
+    <div class="pagination">
+        <a th:if="${currentPage > 0}" th:href="@{/courses(page=${currentPage-1}, search=${search})}}">&laquo; Previous</a>
+        <span>Trang <span th:text="${currentPage + 1}"></span></span>
+        <a th:if="${coursePage.totalPages > currentPage + 1}" th:href="@{/courses(page=${currentPage+1}, search=${search})}">Next &raquo;</a>
+    </div>
+</div>
+
+</body>
+</html>
